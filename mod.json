@@ -1,0 +1,25 @@
+{
+  "geode": "4.0.0",
+  "gd": { "android": "*", "win": "*" },
+  "version": "v1.0.0",
+  "id": "local.veloxmobile",
+  "name": "Velox Mobile",
+  "developer": "local",
+  "description": "Sube los FPS y muestra un contador (version movil estilo Velox Tweaks).",
+  "settings": {
+    "fps": {
+      "type": "int",
+      "name": "FPS objetivo",
+      "description": "FPS a los que corre el juego (60-240). Tu pantalla puede limitarlo.",
+      "default": 120,
+      "min": 30,
+      "max": 240,
+      "control": { "input": true, "slider": true }
+    },
+    "show-fps": {
+      "type": "bool",
+      "name": "Mostrar contador de FPS",
+      "default": true
+    }
+  }
+}
