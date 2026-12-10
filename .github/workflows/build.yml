@@ -11,8 +11,11 @@ jobs:
       - name: Force NDK 27
         run: |
           D=/usr/local/lib/android/sdk/ndk
-          sudo rm -rf $D/28.* $D/29.*
           NDK=$(ls -d $D/27.* | sort -V | tail -1)
+          for v in $(ls -d $D/28.* $D/29.* 2>/dev/null); do
+            sudo rm -rf "$v"
+            sudo ln -s "$NDK" "$v"
+          done
           echo "Using $NDK"
           echo "ANDROID_NDK_ROOT=$NDK" >> $GITHUB_ENV
           echo "ANDROID_NDK_HOME=$NDK" >> $GITHUB_ENV
