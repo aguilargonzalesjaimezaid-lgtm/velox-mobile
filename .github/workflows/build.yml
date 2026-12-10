@@ -6,6 +6,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CXXFLAGS: -DFMT_USE_CONSTEVAL=0
     steps:
       - uses: actions/checkout@v4
       - uses: geode-sdk/build-geode-mod@main
@@ -13,3 +15,4 @@ jobs:
           bindings: geode-sdk/bindings
           bindings-ref: main
           target: Android64
+          configure-args: '-DCMAKE_CXX_FLAGS=-DFMT_USE_CONSTEVAL=0'
