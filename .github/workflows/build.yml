@@ -6,13 +6,23 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      CXXFLAGS: -DFMT_USE_CONSTEVAL=0
     steps:
       - uses: actions/checkout@v4
+      - name: Use older NDK
+        run: |
+          NDK_DIR=/usr/local/lib/android/sdk/ndk
+          NDK=$(ls -d $NDK_DIR/27.* 2>/dev/null | sort -V | tail -1 || true)
+          if [ -z "$NDK" ]; then
+            yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" >/dev/null
+            NDK=$NDK_DIR/27.2.12479018
+          fi
+          echo "Using $NDK"
+          echo "ANDROID_NDK_ROOT=$NDK" >> $GITHUB_ENV
+          echo "ANDROID_NDK_HOME=$NDK" >> $GITHUB_ENV
+          echo "ANDROID_NDK_LATEST_HOME=$NDK" >> $GITHUB_ENV
+          echo "ANDROID_NDK=$NDK" >> $GITHUB_ENV
       - uses: geode-sdk/build-geode-mod@main
         with:
           bindings: geode-sdk/bindings
           bindings-ref: main
           target: Android64
-          configure-args: '-DCMAKE_CXX_FLAGS=-DFMT_USE_CONSTEVAL=0'
